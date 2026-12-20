@@ -1,4 +1,4 @@
-const CACHE='projeto103-v2';
+const CACHE='projeto103-v3';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.png','./photos/row.jpg','./photos/press.jpg','./photos/tread.jpg','./photos/leg.jpg','./photos/bridge.png','./photos/bike.jpg','./photos/curl.jpg','./photos/pull.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('projeto103-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
